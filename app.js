@@ -178,6 +178,9 @@ $("#heroTexto").innerHTML = acaoAtiva
     + '<div class="ctas"><a class="btn laranja" href="#catalogo">Ver produtos</a><a class="btn vazado" data-rota>Como chegar</a></div>'
   : '<p class="data">Próxima reposição</p><h1>Garimpe na bancada, <em>encha a sacola</em></h1><p>Dia, hora e preço da próxima ação saem primeiro no Instagram.</p>'
     + '<div class="ctas"><a class="btn laranja" data-insta>Ver ação de hoje</a><a class="btn vazado" data-rota>Como chegar</a></div>';
+var frases = (acaoAtiva ? ["Ação de " + ACAO.periodo + ": <b>1 produto " + brl(ACAO.preco1) + "</b>, " + ACAO.qtd + " por <b>" + brl(ACAO.precoQtd) + "</b>"] : []).concat(LETREIRO);
+var volta = frases.map(function (f) { return "<span>" + f + "</span>"; }).join("");
+$("#letreiro").innerHTML = "<div>" + volta + '</div><div aria-hidden="true">' + volta + "</div>";
 $("#aberto").textContent = agora.hora >= LOJA.abre && agora.hora < LOJA.fecha ? "Horário normal: aberto até " + LOJA.fecha + "h" : "Todos os dias, " + LOJA.abre + "h às " + LOJA.fecha + "h";
 $("#gradeCats").innerHTML = CATEGORIAS.map(function (c) { return '<button data-cat="' + c[0] + '">' + icone(c[2]) + "<b>" + c[1] + "</b></button>"; }).join("");
 $("#filtros").innerHTML = [["todos", "Todos"]].concat(CATEGORIAS, [["favoritos", "Favoritos"]]).map(function (c) { return '<button data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("");
