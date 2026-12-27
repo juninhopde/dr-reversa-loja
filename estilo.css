@@ -291,5 +291,4 @@ header{background:var(--laranja);border:0;color:var(--preto)}
 }
 /* fotos largas: mostra o produto inteiro ou o lado certo */
 .prod img[src*="projetor-xnano"]{object-fit:contain;background:#1b1b1d}
-.prod img[src*="prateleira"]{object-position:12% 50%}
 @media(min-width:681px){#pallets .cabeca{justify-content:flex-start;gap:16px}}

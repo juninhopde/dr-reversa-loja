@@ -46,7 +46,7 @@ var PRODUTOS = [
 
   /* Produtos com foto */
   {id:"toalhas12", titulo:"Pacote com 12 toalhas de banho", cat:"casa", preco:99.99, foto:"toalhas-pacote", obs:"Pacote fechado"},
-  {id:"ventilador", titulo:"Ventilador de mesa, várias marcas", cat:"eletros", preco:49.90, foto:"prateleira", obs:"Preço de ação, escolha na loja"},
+  {id:"ventilador", titulo:"Ventilador de mesa, várias marcas", cat:"eletros", preco:49.90, foto:"ventilador-britania", obs:"Preço de ação, modelos variam"},
   {id:"gimbal", titulo:"Estabilizador para câmera FeiyuTech Scorp-C", cat:"eletronicos", preco:null, foto:"gimbal-scorp-c", obs:"Na caixa"},
   {id:"drone", titulo:"Drone LYZRC L600 Pro", cat:"eletronicos", preco:null, foto:"drone-l600", obs:"Na caixa"},
   {id:"projetor", titulo:"Projetor Xnano", cat:"eletronicos", preco:null, foto:"projetor-xnano"},
@@ -68,7 +68,7 @@ var PRODUTOS = [
   {id:"exaustor", titulo:"Exaustor", cat:"eletros", preco:49.90, icone:"ventilador", obs:"Preço de ação"},
   {id:"capinha", titulo:"Capinha de celular", cat:"moda", preco:1, icone:"celular"},
   {id:"oculos", titulo:"Armação de óculos", cat:"moda", preco:10, leve:[3,20], icone:"oculos"},
-  {id:"toalha", titulo:"Toalha de banho", cat:"casa", preco:10, icone:"toalha"},
+  {id:"toalha", titulo:"Toalha de banho", cat:"casa", preco:10, foto:"toalha-avulsa", obs:"Cores e estampas variam"},
   {id:"calcado", titulo:"Calçados", cat:"moda", preco:10, icone:"calcado"},
   {id:"calcadof", titulo:"Calçado feminino", cat:"moda", preco:19.90, icone:"calcado"},
   {id:"saco", titulo:"Saco cheio de roupa", cat:"moda", preco:20, ate:29.90, icone:"sacola"},
