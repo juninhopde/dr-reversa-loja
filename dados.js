@@ -85,6 +85,3 @@ var CATEGORIAS = [
   ["relogios","Relógios","relogio"], ["achados","Achados","estante"], ["moda","Moda","camiseta"],
   ["infantil","Infantil","bebe"], ["casa","Casa e livros","toalha"]
 ];
-
-/* O assistente com IA (api/assistente.js) lê os mesmos dados. */
-if (typeof module !== "undefined") module.exports = { LOJA: LOJA, ACAO: ACAO, PRODUTOS: PRODUTOS };
