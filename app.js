@@ -37,30 +37,29 @@ var filtro = "todos", termo = "";
 
 /* ---------- cartões ---------- */
 function visual(p) {
-  if (!p.foto) return '<span class="desenho">' + icone(p.icone) + "<small>Foto em breve</small></span>";
-  return '<img src="img/' + p.foto + '.webp" alt="' + p.titulo + '" loading="lazy">'
-    + (p.ilustrativa ? '<small class="ilustra">Imagem ilustrativa</small>' : "");
+  return p.foto ? '<img src="img/' + p.foto + '.webp" alt="' + p.titulo + '" loading="lazy">'
+    : '<span class="desenho">' + icone(p.icone) + "<small>Foto em breve</small></span>";
 }
 function blocoPreco(p) {
   if (p.preco === null) return '<div class="preco consulta">Consulte o preço</div>';
-  return '<small class="rotulo">' + (p.atual ? "Preço da ação" : "Já anunciado por") + "</small>"
-    + (p.de ? "<s>" + brl(p.de) + "</s>" : "")
+  return (p.de ? "<s>" + (p.id === "lote" ? "mais de " : "") + brl(p.de) + "</s>" : "")
     + '<div class="preco">' + brl(p.preco) + (p.ate ? " <small>a " + brl(p.ate) + "</small>" : "")
-    + (p.de ? " <em>" + Math.floor((1 - p.preco / p.de) * 100) + "% OFF</em>" : "") + "</div>"
+    + "</div>"
     + (p.leve ? '<div class="leve">' + p.leve[0] + " por " + brl(p.leve[1]) + "</div>" : "");
 }
 function cartao(p) {
   var fav = !!favoritos[p.id];
   return '<article class="prod"><button class="foto" data-abrir="' + p.id + '" aria-label="Ver ' + p.titulo + '">' + visual(p)
-    + (p.max === 1 ? '<span class="selo">Peça única</span>' : "") + "</button>"
+    + (p.max === 1 ? '<span class="selo">Único</span>' : "") + (p.de ? '<span class="off">-' + Math.floor((1 - p.preco / p.de) * 100) + "%</span>" : "") + "</button>"
     + '<button class="fav" data-fav="' + p.id + '" aria-pressed="' + fav + '" aria-label="Favoritar ' + p.titulo + '">' + icone("coracao") + "</button>"
     + '<div class="info"><h3>' + p.titulo + "</h3>" + blocoPreco(p) + (p.obs ? '<p class="obs">' + p.obs + "</p>" : "")
-    + '<button class="add" data-add="' + p.id + '">Pôr na sacola</button></div></article>';
+    + '<button class="add" data-add="' + p.id + '">Comprar</button></div></article>';
 }
 function renderCatalogo() {
   var t = normal(termo);
   var lista = PRODUTOS.filter(function (p) {
     if (filtro === "favoritos" ? !favoritos[p.id] : filtro !== "todos" && p.cat !== filtro) return false;
+    if (filtro === "todos" && !t && (!p.foto || p.cat === "pallets")) return false;
     return !t || normal([p.titulo, p.obs || "", nomeCat(p.cat)].join(" ")).indexOf(t) >= 0;
   });
   var o = $("#ordenar").value;
@@ -70,13 +69,16 @@ function renderCatalogo() {
   });
   $("#grade").innerHTML = lista.map(cartao).join("");
   $("#vazio").hidden = lista.length > 0;
-  $("#catTitulo").textContent = termo ? 'Resultados para "' + termo + '"' : filtro === "todos" ? "Todos os produtos" : filtro === "favoritos" ? "Seus favoritos" : nomeCat(filtro);
+  $("#catTitulo").textContent = termo ? 'Resultados para "' + termo + '"' : filtro === "todos" ? "Produtos com foto real" : filtro === "favoritos" ? "Seus favoritos" : nomeCat(filtro);
   $("#catSub").textContent = lista.length + (lista.length === 1 ? " produto" : " produtos");
   $$("#filtros button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cat === filtro); });
 }
 function renderTudo() {
-  $('[data-lista="fotos"]').innerHTML = PRODUTOS.filter(function (p) { return p.foto && !p.ilustrativa; }).map(cartao).join("");
-  $('[data-lista="achados"]').innerHTML = PRODUTOS.filter(function (p) { return p.destaque; }).map(cartao).join("");
+  $('[data-lista="pallets"]').innerHTML = PRODUTOS.filter(function (p) { return p.cat === "pallets"; }).map(cartao).join("");
+  $("#listaBancada").innerHTML = PRODUTOS.filter(function (p) { return !p.foto; }).map(function (p) {
+    return '<div class="linha-item"><span class="mini">' + icone(p.icone) + '</span><button class="tit" data-abrir="' + p.id + '">' + p.titulo + "</button><div>" + blocoPreco(p)
+      + '</div><button class="mais" data-add="' + p.id + '" aria-label="Comprar ' + p.titulo + '">+</button></div>';
+  }).join("");
   renderCatalogo();
 }
 function irPara(cat, busca) {
@@ -115,7 +117,7 @@ function renderSacola() {
     return "• " + l.q + "x " + l.p.titulo + " (" + (l.v === null ? "preço a consultar" : (l.p.ate ? "a partir de " : "") + brl(l.v)) + ")";
   }).join("\n") + "\n\nEstimativa: " + resumo + "\nAinda tem? Qual o preço de hoje e como faço para comprar?";
   $("#fimSacola").innerHTML = ids.length ? '<div class="total"><span>Estimativa</span><b>' + resumo + "</b></div>"
-    + "<p>Calculada com os preços já anunciados. A loja confirma o valor e se ainda tem.</p>"
+    + "<p>Calculada com os preços do site. A loja confirma o valor e se ainda tem.</p>"
     + '<a class="btn verde" target="_blank" rel="noopener" href="' + contato(texto) + '">' + icone("wpp") + "Enviar sacola para a loja</a>" : "";
   var n = ids.reduce(function (s, id) { return s + sacola[id]; }, 0);
   badge("sacola", n); badge("fav", Object.keys(favoritos).length);
@@ -126,9 +128,10 @@ function abrirProduto(id) {
   var p = porId(id), d = $("#produto");
   d.innerHTML = '<button class="fechar" data-fechar aria-label="Fechar">' + icone("x") + '</button><div class="foto">' + visual(p) + '</div><div class="detalhe"><small class="cat">' + nomeCat(p.cat) + "</small><h2>" + p.titulo + "</h2>"
     + blocoPreco(p) + (p.obs ? '<p class="obs">' + p.obs + "</p>" : "")
+    + (p.galeria ? '<div class="galeria">' + p.galeria.map(function (g) { return '<img src="img/' + g + '.webp" alt="Produto deste lote">'; }).join("") + "</div>" : "")
     + '<ul><li>Mercadoria reversa: pergunte o estado e se foi testada.</li><li>' + (p.atual ? "Preço válido na ação de " + ACAO.periodo + "." : "Preço e estoque mudam a cada ação. A loja confirma.") + "</li><li>Loja em Atibaia-SP, ao lado do Spani.</li></ul>"
-    + '<button class="btn laranja" data-add="' + p.id + '">Pôr na sacola</button><a class="btn contorno" target="_blank" rel="noopener" href="'
-    + contato("Olá! Vi no site: " + p.titulo + ". Ainda tem? Qual o preço de hoje e o estado do produto?") + '">Perguntar à loja</a></div>';
+    + '<a class="btn laranja" target="_blank" rel="noopener" href="'
+    + contato("Olá! Quero comprar: " + p.titulo + (p.preco === null ? "" : " (" + brl(p.preco) + ")") + ". Ainda tem? Qual o preço de hoje, o estado e como faço o pagamento?") + '">' + icone("wpp") + 'Comprar pelo WhatsApp</a><button class="btn contorno" data-add="' + p.id + '">Adicionar à sacola</button></div>';
   if (!d.open) d.showModal();
 }
 var tempo;
@@ -147,7 +150,7 @@ document.addEventListener("click", function (e) {
     $$('[data-fav="' + d.fav + '"]').forEach(function (x) { x.setAttribute("aria-pressed", !!favoritos[d.fav]); });
     if (filtro === "favoritos") renderCatalogo();
   }
-  else if (d.add) { if (mudar(d.add, 1)) { if ($("#produto").open) { $("#produto").close(); $("#sacola").showModal(); } else aviso("Está na sua sacola"); } }
+  else if (d.add) { if (mudar(d.add, 1)) { if ($("#produto").open || $("#chat").open) { $("#produto").close(); $("#chat").close(); $("#sacola").showModal(); } else aviso("Está na sua sacola"); } }
   else if (d.mais) mudar(d.mais, 1);
   else if (d.menos) mudar(d.menos, -1);
   else if ("fechar" in d) b.closest("dialog").close();
@@ -173,15 +176,16 @@ $("#formOnibus").addEventListener("submit", function (e) {
 
 /* ---------- montagem ---------- */
 $("#heroTexto").innerHTML = acaoAtiva
-  ? '<p class="data">Ação de ' + ACAO.periodo + "</p><h1>Garimpe na bancada, <em>encha a sacola</em></h1>"
+  ? '<p class="data">Ação de ' + ACAO.periodo + "</p><h1>Mercadoria reversa <em>abaixo do preço de mercado</em></h1>"
     + '<div class="precos"><div><small>1 produto</small><b>' + brl(ACAO.preco1) + "</b></div><div><small>" + ACAO.qtd + " produtos</small><b>" + brl(ACAO.precoQtd) + "</b></div></div>"
     + '<div class="ctas"><a class="btn laranja" href="#catalogo">Ver produtos</a><a class="btn vazado" data-rota>Como chegar</a></div>'
-  : '<p class="data">Próxima reposição</p><h1>Garimpe na bancada, <em>encha a sacola</em></h1><p>Dia, hora e preço da próxima ação saem primeiro no Instagram.</p>'
+  : '<p class="data">Próxima reposição</p><h1>Mercadoria reversa <em>abaixo do preço de mercado</em></h1><p>Dia, hora e preço da próxima ação saem primeiro no Instagram.</p>'
     + '<div class="ctas"><a class="btn laranja" data-insta>Ver ação de hoje</a><a class="btn vazado" data-rota>Como chegar</a></div>';
 var frases = (acaoAtiva ? ["Ação de " + ACAO.periodo + ": <b>1 produto " + brl(ACAO.preco1) + "</b>, " + ACAO.qtd + " por <b>" + brl(ACAO.precoQtd) + "</b>"] : []).concat(LETREIRO);
 var volta = frases.map(function (f) { return "<span>" + f + "</span>"; }).join("");
 $("#letreiro").innerHTML = "<div>" + volta + '</div><div aria-hidden="true">' + volta + "</div>";
-$("#aberto").textContent = agora.hora >= LOJA.abre && agora.hora < LOJA.fecha ? "Horário normal: aberto até " + LOJA.fecha + "h" : "Todos os dias, " + LOJA.abre + "h às " + LOJA.fecha + "h";
+$("#aberto").textContent = agora.hora >= LOJA.abre && agora.hora < LOJA.fecha ? "Aberto agora pelo horário normal, até " + LOJA.fecha + "h" : "Todos os dias, " + LOJA.abre + "h às " + LOJA.fecha + "h";
+$$("[data-insta-loja]").forEach(function (a) { externo(a, "https://www.instagram.com/" + LOJA.instagramLoja + "/"); });
 $("#gradeCats").innerHTML = CATEGORIAS.map(function (c) { return '<button data-cat="' + c[0] + '">' + icone(c[2]) + "<b>" + c[1] + "</b></button>"; }).join("");
 $("#filtros").innerHTML = [["todos", "Todos"]].concat(CATEGORIAS, [["favoritos", "Favoritos"]]).map(function (c) { return '<button data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("");
 function externo(a, url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
