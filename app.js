@@ -87,6 +87,18 @@ function irPara(cat, busca) {
   renderCatalogo(); $("#catalogo").scrollIntoView();
 }
 
+/* ---------- WhatsApp: a mensagem leva o que a pessoa está querendo ---------- */
+var textoSacola = "";
+function mensagemPronta(tipo) {
+  if (tipo !== "auto" && tipo !== "busca") return tipo;
+  if (tipo === "auto" && textoSacola) return textoSacola;
+  if (termo) return 'Olá! Procurei "' + termo + '" no site da Dr. Reversa. Vocês têm? Qual o preço?';
+  var favs = Object.keys(favoritos).map(porId);
+  if (favs.length) return "Olá! Gostei destes produtos no site:\n\n" + favs.map(function (p) { return "• " + p.titulo + (p.preco === null ? "" : " (" + brl(p.preco) + ")"); }).join("\n") + "\n\nAinda tem? Quero comprar.";
+  if (filtro !== "todos" && filtro !== "favoritos") return "Olá! Estou no site vendo " + nomeCat(filtro) + ". O que tem disponível hoje e qual o preço?";
+  return "Olá! Vim pelo site da Dr. Reversa e quero comprar. O que tem de pallets e produtos disponíveis hoje?";
+}
+
 /* ---------- sacola ---------- */
 function subtotal(p, q) {
   return p.leve ? Math.floor(q / p.leve[0]) * p.leve[1] + (q % p.leve[0]) * p.preco : p.preco * q;
@@ -117,6 +129,7 @@ function renderSacola() {
   var texto = "Olá! Montei esta sacola no site:\n\n" + linhas.map(function (l) {
     return "• " + l.q + "x " + l.p.titulo + " (" + (l.v === null ? "preço a consultar" : (l.p.ate ? "a partir de " : "") + brl(l.v)) + ")";
   }).join("\n") + "\n\nEstimativa: " + resumo + "\nAinda tem? Qual o preço de hoje e como faço para comprar?";
+  textoSacola = ids.length ? texto : "";
   $("#fimSacola").innerHTML = ids.length ? '<div class="total"><span>Estimativa</span><b>' + resumo + "</b></div>"
     + "<p>Calculada com os preços do site. A loja confirma o valor e se ainda tem.</p>"
     + '<a class="btn verde" target="_blank" rel="noopener" href="' + contato(texto) + '">' + icone("wpp") + "Enviar sacola para a loja</a>" : "";
@@ -190,7 +203,10 @@ $$("[data-insta-loja]").forEach(function (a) { externo(a, "https://www.instagram
 $("#gradeCats").innerHTML = CATEGORIAS.map(function (c) { return '<button data-cat="' + c[0] + '">' + icone(c[2]) + "<b>" + c[1] + "</b></button>"; }).join("");
 $("#filtros").innerHTML = [["todos", "Todos"]].concat(CATEGORIAS, [["favoritos", "Favoritos"]]).map(function (c) { return '<button data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("");
 function externo(a, url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-$$("[data-wpp]").forEach(function (a) { externo(a, contato(a.dataset.wpp)); });
+$$("[data-wpp]").forEach(function (a) {
+  function montar() { externo(a, contato(mensagemPronta(a.dataset.wpp))); }
+  montar(); ["pointerdown", "focus", "click"].forEach(function (ev) { a.addEventListener(ev, montar); });
+});
 $$("[data-insta]").forEach(function (a) { externo(a, URL_INSTA); });
 $$("[data-rota]").forEach(function (a) { externo(a, "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(LOJA.endereco)); });
 if (!LOJA.whatsapp) $("#onibusNota").textContent = "Abre o Instagram da loja. O site não guarda seus dados.";

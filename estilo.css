@@ -292,3 +292,15 @@ header{background:var(--laranja);border:0;color:var(--preto)}
 /* fotos largas: mostra o produto inteiro ou o lado certo */
 .prod img[src*="projetor-xnano"]{object-fit:contain;background:#1b1b1d}
 @media(min-width:681px){#pallets .cabeca{justify-content:flex-start;gap:16px}}
+
+/* pedido pronto no WhatsApp */
+.acoes .zap{background:var(--verde);color:#fff;border-radius:6px;flex-direction:row;gap:8px;font-size:15px;padding:0 14px;white-space:nowrap}
+.acoes .zap:hover{background:#006b34}
+.pedido{border-left:5px solid var(--verde)}
+.painel.pedido h2{display:flex;align-items:center;gap:8px;color:var(--tinta);margin:0}.pedido h2 svg{color:var(--verde);width:26px;height:26px}
+.pedido p{margin:4px 0 14px}.pedido p a{color:#006b34;font-weight:800;white-space:nowrap}
+.opcoes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.opcoes a{background:var(--verde);color:#fff;font-weight:700;border-radius:6px;min-height:48px;padding:8px 10px;display:grid;place-items:center;text-align:center;line-height:1.2;font-size:15px}
+.opcoes a:hover{background:#006b34}
+@media(max-width:960px){.opcoes{grid-template-columns:repeat(3,1fr)}.acoes .zap span{display:none}}
+@media(max-width:680px){.opcoes{grid-template-columns:1fr 1fr}.acoes .zap{display:none}}
