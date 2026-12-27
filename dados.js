@@ -4,7 +4,7 @@
    não apague as vírgulas no fim das linhas.
    ===================================================================== */
 var LOJA = {
-  whatsapp: "5511983005755",          /* CONFIRMAR com a loja. Vazio ("") = botões levam ao Instagram */
+  whatsapp: "5511983005755",          /* Vazio ("") = botões levam ao Instagram */
   instagram: "madamefulo.outlet",
   endereco: "Rod. Fernão Dias, Km 40, ao lado do Spani, Atibaia-SP",
   abre: 10, fecha: 18                 /* todos os dias */
@@ -16,6 +16,17 @@ var ACAO = {
   inicio: "2026-12-26", fim: "2026-12-28", periodo: "26 a 28/12",
   preco1: 30, qtd: 2, precoQtd: 50    /* 1 por R$ 30, 2 por R$ 50 */
 };
+
+/* BARRA QUE PASSA NO TOPO. A ação do dia entra sozinha na frente enquanto estiver valendo.
+   O texto entre <b> e </b> fica em laranja. */
+var LETREIRO = [
+  "Pallet de reversa já anunciado por <b>R$ 2.500</b>",
+  "Lote fechado já anunciado por <b>R$ 28.900</b>",
+  "Relógios da Área Prime já anunciados por <b>R$ 99</b>",
+  "Armação de óculos: <b>3 por R$ 20</b> em ação já anunciada",
+  "WhatsApp <b>(11) 98300-5755</b>",
+  "Atibaia-SP, ao lado do Spani, <b>das 10h às 18h</b>"
+];
 
 /* PRODUTOS
    preco: null            -> aparece "Consulte o preço"

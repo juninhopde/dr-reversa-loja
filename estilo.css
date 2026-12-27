@@ -16,8 +16,13 @@ h2{font-size:clamp(23px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
 main section{margin-top:52px}
 
 .faixa{background:var(--preto);color:#d8d8d8;font-size:13px;font-weight:600}
-.faixa .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:7px}
-.previa{color:#ff9466}
+.faixa .wrap{display:flex;align-items:center;gap:16px}
+.letreiro{flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-size:14px;color:#fff}
+.letreiro>div{display:flex;width:max-content;animation:passa 38s linear infinite}
+.letreiro:hover>div,.letreiro:focus>div{animation-play-state:paused}
+.letreiro span{display:inline-block;padding:9px 22px}.letreiro b{color:var(--laranja)}
+@keyframes passa{to{transform:translateX(-50%)}}
+.previa{color:#ff9466;flex:none}
 header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--linha)}
 .linha{display:flex;align-items:center;gap:28px;padding-block:12px}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
@@ -183,7 +188,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 }
 @media(max-width:680px){
   .wrap{padding:0 14px}main section{margin-top:40px}html{scroll-padding-top:126px}
-  .faixa-info{display:none}
+  .letreiro span{padding-inline:14px}
   .linha{flex-wrap:wrap;gap:8px 10px;padding-block:8px 10px}
   .acoes{margin-left:auto;gap:0}.acoes button{padding:9px}.acoes span{display:none}.badge{top:0;right:0}
   .logo .r{width:40px;height:40px}.busca{order:3;flex-basis:100%;height:46px}
@@ -203,7 +208,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   footer .wrap{padding-bottom:100px}
   #produto[open]{grid-template-columns:1fr}#produto .foto{min-height:0;aspect-ratio:1.15}.detalhe{padding:20px}.detalhe h2{margin-right:0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.letreiro{overflow-x:auto}.letreiro>div{animation:none}.letreiro [aria-hidden]{display:none}html{scroll-behavior:auto}*{transition:none!important}}
 /* achados: ficha escura para destacar as peças únicas */
 [data-lista=achados] .desenho{background:var(--preto);color:var(--laranja)}
 [data-lista=achados] .desenho small{color:#c4c4c4}
