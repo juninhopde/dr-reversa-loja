@@ -205,8 +205,9 @@ footer a:hover{color:var(--laranja)}
 /* carrinho / modal */
 .veu-fundo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:none}
 .veu-fundo.on{display:block}
-.gaveta{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:100;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility .3s;display:flex;flex-direction:column}
-.gaveta.on{transform:none;visibility:visible}
+.gaveta{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:100;display:none;flex-direction:column}
+.gaveta.on{display:flex;animation:gavetaEntra .3s ease}
+@keyframes gavetaEntra{from{transform:translateX(105%)}to{transform:none}}
 .gaveta .topo{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--linha)}
 .gaveta .topo b{font-size:19px;font-weight:800}
 .fechar{width:40px;height:40px;border-radius:50%;border:0;background:#f2f2f2;font-size:17px;font-weight:900}
@@ -236,8 +237,42 @@ footer a:hover{color:var(--laranja)}
 .modal .specs small{color:var(--cinza);font-weight:600}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--preto);color:#fff;font-weight:700;padding:14px 22px;border-radius:99px;z-index:70;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--sombra);max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.wpp-flutua{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:#1faa55;color:#fff;border-radius:99px;padding:14px 20px;font-weight:800;display:flex;gap:9px;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-.wpp-flutua svg{width:22px;height:22px;fill:#fff}
+.wpp-flutua{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;
+  background:linear-gradient(135deg,#2ee06f 0%,#1faa55 55%,#128c4a 100%);color:#fff;border-radius:99px;padding:12px 20px 12px 16px;
+  font-weight:800;display:flex;gap:11px;align-items:center;
+  box-shadow:0 12px 30px rgba(18,140,74,.45),0 4px 12px rgba(0,0,0,.25);
+  animation:wppPulso 1.9s ease-out infinite,wppFlutua 3.2s ease-in-out infinite}
+.wpp-flutua:hover{filter:brightness(1.07)}
+.wpp-flutua:active{transform:scale(.96)}
+.wpp-flutua .wpp-icone{position:relative;display:grid;place-items:center;width:38px;height:38px;flex:none;
+  background:rgba(255,255,255,.2);border-radius:50%;animation:wppBalanca 2.6s ease-in-out infinite}
+.wpp-flutua svg{width:24px;height:24px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.wpp-flutua .wpp-texto{line-height:1.12;text-align:left}
+.wpp-flutua .wpp-texto b{display:block;font-size:15.5px;letter-spacing:-.2px}
+.wpp-flutua .wpp-texto small{display:block;font-size:12.5px;font-weight:700;color:#d9ffe6;letter-spacing:.4px}
+.wpp-flutua .wpp-selo{position:absolute;top:-7px;right:-5px;min-width:23px;height:23px;padding:0 6px;border-radius:99px;
+  background:#ff2d20;color:#fff;border:2.5px solid #fff;font-size:12.5px;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 3px 9px rgba(0,0,0,.3);animation:wppSelo 1.9s ease-in-out infinite}
+.wpp-flutua::before,.wpp-flutua::after{content:"";position:absolute;inset:0;border-radius:99px;pointer-events:none;
+  border:2.5px solid rgba(46,224,111,.85);animation:wppAnel 2.2s ease-out infinite}
+.wpp-flutua::after{animation-delay:1.1s}
+@keyframes wppAnel{0%{transform:scale(1);opacity:.95}70%{opacity:.25}100%{transform:scale(1.22,1.55);opacity:0}}
+@keyframes wppPulso{
+  0%{box-shadow:0 12px 30px rgba(18,140,74,.45),0 0 0 0 rgba(37,211,102,.55)}
+  70%{box-shadow:0 12px 30px rgba(18,140,74,.45),0 0 0 20px rgba(37,211,102,0)}
+  100%{box-shadow:0 12px 30px rgba(18,140,74,.45),0 0 0 0 rgba(37,211,102,0)}}
+@keyframes wppFlutua{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes wppBalanca{0%,72%,100%{transform:rotate(0)}76%{transform:rotate(-13deg) scale(1.12)}80%{transform:rotate(11deg) scale(1.12)}
+  84%{transform:rotate(-9deg) scale(1.1)}88%{transform:rotate(7deg)}92%{transform:rotate(-4deg)}96%{transform:rotate(2deg)}}
+@keyframes wppSelo{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.barra-mobile .wpp-mobile-link{color:#0d7a3e}
+.barra-mobile .wpp-mobile-link svg{width:25px;height:25px;fill:#1faa55;animation:wppBalanca 2.6s ease-in-out infinite}
+.barra-mobile .wpp-mobile-link .ponto{position:absolute;top:2px;right:calc(50% - 21px);width:11px;height:11px;border-radius:50%;
+  background:#ff2d20;border:2px solid #fff;animation:wppSelo 1.9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .wpp-flutua,.wpp-flutua::before,.wpp-flutua::after,.wpp-flutua .wpp-icone,.wpp-flutua .wpp-selo,
+  .barra-mobile .wpp-mobile-link svg,.barra-mobile .wpp-mobile-link .ponto{animation:none}
+}
 .barra-mobile{display:none}
 
 @media(max-width:1020px){
@@ -265,6 +300,7 @@ footer a:hover{color:var(--laranja)}
   .hero{min-height:430px}
   .hero .conteudo{padding:30px 22px 64px}
   .hero .pontos{left:22px}
+  .hero .setas{top:14px;bottom:auto;right:14px}
   .grade,.grade-4{grid-template-columns:1fr 1fr;gap:10px}
   .grade-cats{grid-template-columns:1fr 1fr;gap:10px}
   .cat-card{height:132px}
@@ -277,7 +313,13 @@ footer a:hover{color:var(--laranja)}
   .modal .caixa{grid-template-columns:1fr}
   .modal .caixa .foto img{min-height:0;aspect-ratio:1/1}
   .filtros select{margin-left:0}
-  .wpp-flutua{display:none}
+  .wpp-flutua{right:14px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:64px;height:64px;padding:0;border-radius:50%;justify-content:center}
+  .wpp-flutua .wpp-texto{display:none}
+  .wpp-flutua .wpp-icone{width:44px;height:44px;background:none}
+  .wpp-flutua svg{width:34px;height:34px}
+  .wpp-flutua .wpp-selo{top:-3px;right:-3px}
+  @keyframes wppAnel{0%{transform:scale(1);opacity:.95}70%{opacity:.25}100%{transform:scale(1.55);opacity:0}}
   body{padding-bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .barra-mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:85;background:#fff;border-top:1px solid var(--linha);
     padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -339,7 +381,7 @@ footer a:hover{color:var(--laranja)}
 
   <!-- HERO -->
   <div class="hero">
-    <img class="fundo" id="heroImg" src="img/produto-01.webp" alt="Pallets com caixas em galpão de logística">
+    <img class="fundo" id="heroImg" src="img/produto-36.webp" alt="Pallets com caixas em galpão de logística">
     <div class="veu"></div>
     <div class="conteudo">
       <span class="tag" id="heroTag">Mercadoria reversa</span>
@@ -410,7 +452,7 @@ footer a:hover{color:var(--laranja)}
   <section class="bloco" id="pallet">
     <div class="pallet-destaque">
       <div class="foto">
-        <img src="img/produto-02.webp" alt="Pallet fechado com caixas de eletrônicos">
+        <img src="img/produto-37.webp" alt="Pallet fechado com caixas de eletrônicos">
         <span class="selo">PALLET COMPLETO</span>
       </div>
       <div class="texto">
@@ -526,9 +568,12 @@ footer a:hover{color:var(--laranja)}
   </div>
 </footer>
 
-<a class="wpp-flutua" id="wppFlutua" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-  WhatsApp da loja
+<a class="wpp-flutua" id="wppFlutua" target="_blank" rel="noopener" aria-label="Chamar a loja no WhatsApp (11) 98300-5755">
+  <span class="wpp-icone">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  </span>
+  <span class="wpp-texto"><b>Chama no WhatsApp</b><small>(11) 98300-5755</small></span>
+  <span class="wpp-selo" aria-hidden="true">1</span>
 </a>
 
 <nav class="barra-mobile" aria-label="Navegação">
@@ -536,7 +581,7 @@ footer a:hover{color:var(--laranja)}
   <a href="#ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Ofertas</a>
   <a href="#catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Catálogo</a>
   <button onclick="abrirCarrinho()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 12.2A2 2 0 0 0 9.4 18h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/></svg>Carrinho<span class="badge" id="badgeCartM" hidden>0</span></button>
-  <a id="wppMobile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>WhatsApp</a>
+  <a id="wppMobile" class="wpp-mobile-link" target="_blank" rel="noopener" aria-label="WhatsApp da loja (11) 98300-5755"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span class="ponto" aria-hidden="true"></span>WhatsApp</a>
 </nav>
 
 <div class="veu-fundo" id="veu" onclick="fecharTudo()"></div>
@@ -554,7 +599,7 @@ footer a:hover{color:var(--laranja)}
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="caixa">
     <button class="fechar" onclick="fecharTudo()" aria-label="Fechar">✕</button>
-    <div class="foto"><img id="modalImg" src="img/produto-03.jpg" alt="Produto"></div>
+    <div class="foto"><img id="modalImg" src="img/produto-32.jpg" alt="Produto"></div>
     <div class="detalhe" id="modalDetalhe"></div>
   </div>
 </div>
@@ -573,31 +618,31 @@ var PRODUTOS = [
  [3,"Base Refrigeradora Gamer IETS JetLink para Notebook","perifericos",299,549,"img/produto-06.jpg",4.8,531,7,"Do estoque"],
  [4,"Controle Arcade Cosmox HautePad M Ultra Gen2 RGB","perifericos",399,749,"img/produto-07.jpg",4.9,384,5,"Do estoque"],
  [5,"Kit de Áudio Sem Fio Wireless Audio Equipment Set","eletronicos",499,899,"img/produto-08.jpg",4.7,197,6,"Do estoque"],
- [6,"Kit de Mergulho Tudiving com Máscara Full Face e Maleta","casa",649,1199,"img/produto-09.jpg",4.8,143,4,"Do estoque"],
+ [6,"Kit de Mergulho Tudiving com Máscara Full Face e Maleta","casa",649,1199,"img/produto-35.jpg",4.8,143,4,"Do estoque"],
  [7,"Microfone Sem Fio Sennheiser EW135 — sistema completo","eletronicos",799,1499,"img/produto-10.jpg",4.9,221,3,"Do estoque"],
- [8,"Gimbal FeiyuTech Scorp-C para Câmera — estabilizador","eletronicos",1000,1799,"img/produto-11.jpg",4.9,176,4,"Do estoque"],
- [9,"Teclado Mecânico Gamer RGB ABNT2 — switch silencioso","perifericos",189,349,"img/produto-12.webp",4.8,1240,32,""],
+ [8,"Gimbal FeiyuTech Scorp-C para Câmera — estabilizador","eletronicos",1000,1799,"img/produto-32.jpg",4.9,176,4,"Do estoque"],
+ [9,"Teclado Mecânico Gamer RGB ABNT2 — switch silencioso","perifericos",189,349,"img/produto-31.webp",4.8,1240,32,""],
  [10,"Mouse Gamer RGB 12.400 DPI com fio trançado","perifericos",129,249,"img/produto-13.jpg",4.7,986,48,""],
  [11,"Headset Gamer com Microfone Removível e LED","perifericos",229,429,"img/produto-14.jpg",4.6,754,26,""],
- [12,"Monitor Curvo 27\" 165Hz Full HD para setup gamer","perifericos",899,1599,"img/produto-15.webp",4.8,342,8,""],
+ [12,"Monitor Curvo 27\" 165Hz Full HD para setup gamer","perifericos",899,1599,"img/produto-34.webp",4.8,342,8,""],
  [13,"Fone Bluetooth TWS com Estojo de Carga Rápida","eletronicos",149,299,"img/produto-16.webp",4.6,2103,64,""],
  [14,"Controle Sem Fio para PC e Console — vibração dupla","perifericos",279,479,"img/produto-17.jpg",4.7,689,21,""],
  [15,"Webcam Full HD 1080p com Microfone Embutido","perifericos",179,329,"img/produto-18.jpg",4.5,458,19,""],
  [16,"Microfone Condensador USB para Live e Podcast","eletronicos",159,289,"img/produto-19.jpg",4.7,593,27,""],
  [17,"Hub USB-C 7 em 1 com HDMI 4K e Leitor de Cartão","perifericos",119,219,"img/produto-20.jpg",4.6,871,39,""],
  [18,"Cadeira Gamer Ergonômica com Apoio Lombar","perifericos",799,1399,"img/produto-21.jpg",4.7,264,6,""],
- [19,"Air Fryer 5L Digital Antiaderente — 220V","casa",349,649,"img/produto-22.jpg",4.8,932,17,""],
+ [19,"Air Fryer 5L Digital Antiaderente — 220V","casa",349,649,"img/produto-33.jpg",4.8,932,17,""],
  [20,"Ventilador de Mesa Turbo 40cm 3 Velocidades","casa",179,319,"img/produto-23.jpg",4.6,517,23,""],
- [21,"Pallet Completo de Eletrônicos — +R$ 60 mil em produtos","pallets",28900,60000,"img/produto-24.webp",5.0,38,1,"Pallet"],
+ [21,"Pallet Completo de Eletrônicos — +R$ 60 mil em produtos","pallets",28900,60000,"img/produto-37.webp",5.0,38,1,"Pallet"],
  [22,"Pallet Misto de Utilidades e Casa — lote fechado","pallets",9900,21000,"img/produto-25.jpg",4.9,57,2,"Pallet"],
- [23,"Meio Pallet de Periféricos Gamer — caixa fechada","pallets",5900,12400,"img/produto-26.webp",4.9,74,3,"Pallet"],
+ [23,"Meio Pallet de Periféricos Gamer — caixa fechada","pallets",5900,12400,"img/produto-38.webp",4.9,74,3,"Pallet"],
  [24,"Drone com Câmera 4K Dobrável e 2 Baterias","eletronicos",599,1099,"img/produto-27.jpg",4.7,388,11,""],
  [25,"Parafusadeira/Furadeira 12V com Maleta e Acessórios","casa",249,449,"img/produto-28.jpg",4.8,664,18,""],
  [26,"Caixa de Som Bluetooth Portátil à Prova de Respingos","eletronicos",199,379,"img/produto-29.jpg",4.6,845,29,""]
 ].map(function(p){return {id:p[0],titulo:p[1],cat:p[2],preco:p[3],de:p[4],img:p[5],nota:p[6],vendas:p[7],estoque:p[8],selo:p[9]};});
 
 var CATEGORIAS = [
- ["pallets","Pallets completos","lote fechado pra revenda","img/produto-30.webp"],
+ ["pallets","Pallets completos","lote fechado pra revenda","img/produto-37.webp"],
  ["perifericos","Periféricos gamer","teclado, mouse, headset","img/produto-31.webp"],
  ["eletronicos","Eletrônicos","áudio, foto e vídeo","img/produto-32.jpg"],
  ["casa","Casa e utilidades","eletro e dia a dia","img/produto-33.jpg"],
