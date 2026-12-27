@@ -34,6 +34,7 @@ var LETREIRO = [
    de: 28000        -> preço de comparação, só se foi mesmo anunciado
    ate: 29.90       -> faixa de preço          leve: [3, 20] -> 3 por R$ 20
    max: 1           -> peça única              foto          -> nome do arquivo em img/, sem .webp
+   reservado: true  -> fora da vitrine; só aparece na busca e no assistente
    icone            -> usado quando não há foto; o item aparece na lista "Garimpo da bancada" */
 var PRODUTOS = [
   /* Pallets e lotes */
@@ -41,7 +42,7 @@ var PRODUTOS = [
   {id:"pallet", titulo:"Pallet de eletroportáteis: ventiladores, air fryers e utilidades", cat:"pallets", preco:2500, foto:"pallet-eletroportateis", obs:"Preço por pallet"},
   {id:"pallet-eletronicos", titulo:"Pallet de eletrônicos: monitores, drones e caixas de som", cat:"pallets", preco:null, foto:"pallet-eletronicos", obs:"Lote muda toda semana"},
   {id:"pallet-variados", titulo:"Pallet misto com produtos variados", cat:"pallets", preco:null, foto:"pallet-variados", obs:"Lote muda toda semana"},
-  {id:"lote-adulto", titulo:"Lote fechado de produtos de sex shop (+18)", cat:"pallets", preco:10000, max:1, foto:"lote-adulto", obs:"Venda só para maiores de 18 anos"},
+  {id:"lote-adulto", titulo:"Lote fechado de produtos de sex shop (+18)", cat:"pallets", preco:10000, max:1, foto:"lote-adulto", reservado:true, obs:"Venda só para maiores de 18 anos"},
 
   /* Produtos com foto */
   {id:"toalhas12", titulo:"Pacote com 12 toalhas de banho", cat:"casa", preco:99.99, foto:"toalhas-pacote", obs:"Pacote fechado"},

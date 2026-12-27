@@ -59,6 +59,7 @@ function renderCatalogo() {
   var t = normal(termo);
   var lista = PRODUTOS.filter(function (p) {
     if (filtro === "favoritos" ? !favoritos[p.id] : filtro !== "todos" && p.cat !== filtro) return false;
+    if (p.reservado && !t && filtro !== "favoritos") return false;
     if (filtro === "todos" && !t && (!p.foto || p.cat === "pallets")) return false;
     return !t || normal([p.titulo, p.obs || "", nomeCat(p.cat)].join(" ")).indexOf(t) >= 0;
   });
@@ -74,7 +75,7 @@ function renderCatalogo() {
   $$("#filtros button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cat === filtro); });
 }
 function renderTudo() {
-  $('[data-lista="pallets"]').innerHTML = PRODUTOS.filter(function (p) { return p.cat === "pallets"; }).map(cartao).join("");
+  $('[data-lista="pallets"]').innerHTML = PRODUTOS.filter(function (p) { return p.cat === "pallets" && !p.reservado; }).map(cartao).join("");
   $("#listaBancada").innerHTML = PRODUTOS.filter(function (p) { return !p.foto; }).map(function (p) {
     return '<div class="linha-item"><span class="mini">' + icone(p.icone) + '</span><button class="tit" data-abrir="' + p.id + '">' + p.titulo + "</button><div>" + blocoPreco(p)
       + '</div><button class="mais" data-add="' + p.id + '" aria-label="Comprar ' + p.titulo + '">+</button></div>';
