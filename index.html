@@ -41,6 +41,7 @@
   </form>
   <div class="acoes">
     <a data-insta class="ig" aria-label="Instagram @drreversa"><img src="img/instagram.svg" alt="" width="26" height="26"><span>Instagram</span></a>
+    <a data-wpp="auto" class="zap" aria-label="WhatsApp (11) 98300-5755"><svg><use href="#i-wpp"/></svg><span>(11) 98300-5755</span></a>
     <button id="btFav" aria-label="Favoritos"><svg><use href="#i-coracao"/></svg><span>Favoritos</span><i class="badge" data-badge="fav" hidden></i></button>
     <button data-sacola aria-label="Sacola"><svg><use href="#i-sacola"/></svg><span>Sacola</span><i class="badge" data-badge="sacola" hidden></i></button>
   </div>
@@ -51,6 +52,19 @@
   <div class="principal"><div class="hero-texto" id="heroTexto"></div></div>
   <button class="lateral" data-abrir="lote"><img src="img/pallet-destaque.webp" alt="Gaiola com monitores, drone e caixas de eletrônicos"><span><small>Mais de R$ 60 mil em produtos</small><b>R$ 28.900</b></span></button>
   <button class="lateral" data-abrir="pallet"><img src="img/pallet-eletroportateis.webp" alt="Pallet com ventiladores e eletroportáteis"><span><small>Pallet de eletroportáteis</small><b>R$ 2.500</b></span></button>
+</section>
+
+<section class="painel pedido" id="whatsapp">
+  <h2><svg><use href="#i-wpp"/></svg>O que você quer hoje?</h2>
+  <p>Toque e a mensagem já vai pronta para o WhatsApp <a data-wpp="auto">(11) 98300-5755</a></p>
+  <div class="opcoes">
+    <a data-wpp="Olá! Vim pelo site e quero comprar pallet ou lote para revender. O que tem disponível hoje e qual o preço?">Comprar pallet ou lote</a>
+    <a data-wpp="Olá! Vim pelo site e quero comprar um produto para mim. O que tem disponível hoje?">Produto para mim</a>
+    <a data-wpp="Olá! Vim pelo site e quero saber as promoções de hoje.">Promoções de hoje</a>
+    <a data-wpp="Olá! Vim pelo site e quero saber sobre entrega e formas de pagamento. Minha cidade é: ">Entrega e pagamento</a>
+    <a data-wpp="Olá! Quero entrar no grupo da Dr. Reversa para receber os lotes novos.">Entrar no grupo</a>
+    <a data-wpp="Olá! Vim pelo site da Dr. Reversa. Eu quero: ">Outro pedido</a>
+  </div>
 </section>
 
 <section class="painel" id="categorias"><h2>Categorias</h2><div class="grade-cats" id="gradeCats"></div></section>
@@ -66,7 +80,7 @@
   </div>
   <div class="filtros" id="filtros"></div>
   <div class="grade" id="grade"></div>
-  <div class="vazio" id="vazio" hidden><b>Nada encontrado por aqui.</b><p>O estoque muda toda semana. Pergunte à loja se já chegou.</p><a class="btn laranja" data-wpp="Olá! Procurei um produto no site e não achei. Podem me ajudar?">Perguntar à loja</a></div>
+  <div class="vazio" id="vazio" hidden><b>Nada encontrado por aqui.</b><p>O estoque muda toda semana. Pergunte à loja se já chegou.</p><a class="btn laranja" data-wpp="busca">Perguntar à loja</a></div>
   <p class="aviso-estoque">Estoque de garimpo gira rápido. Preço e disponibilidade valem para a ação anunciada; confirme no Instagram antes de vir.</p>
 </section>
 
@@ -119,21 +133,21 @@
 </main>
 
 <footer><div class="wrap">
-  <div><b>Dr. Reversa | Garimpo da Madame</b><p>Rod. Fernão Dias, Km 40, ao lado do Spani, Atibaia-SP<br>Segunda a domingo, das 10h às 18h<br><a data-wpp="Olá! Vim pelo site e quero ver os lotes e produtos disponíveis.">WhatsApp (11) 98300-5755</a></p></div>
+  <div><b>Dr. Reversa | Garimpo da Madame</b><p>Rod. Fernão Dias, Km 40, ao lado do Spani, Atibaia-SP<br>Segunda a domingo, das 10h às 18h<br><a data-wpp="auto">WhatsApp (11) 98300-5755</a></p></div>
   <p>Estoque de garimpo gira rápido. Confirme preço e disponibilidade antes de vir.</p>
   <p class="pendente"><b>A confirmar antes de publicar:</b> e-mail, CNPJ, CEP e número, formas de pagamento, entrega e política de troca.</p>
 </div></footer>
 
 <div class="flutua">
   <button data-chat class="bt-chat"><svg><use href="#i-chat"/></svg>Tire sua dúvida</button>
-  <a class="wpp" data-wpp="Olá! Vim pelo site e quero ver os lotes e produtos disponíveis." aria-label="Chamar no WhatsApp"><svg><use href="#i-wpp"/></svg></a>
+  <a class="wpp" data-wpp="auto" aria-label="Chamar no WhatsApp"><svg><use href="#i-wpp"/></svg></a>
 </div>
 <nav class="barra" aria-label="Navegação rápida">
   <a href="#topo"><svg><use href="#i-raio"/></svg>Hoje</a>
   <a href="#catalogo" data-cat="todos"><svg><use href="#i-grade"/></svg>Produtos</a>
   <button data-chat><svg><use href="#i-chat"/></svg>Dúvidas</button>
   <button data-sacola><svg><use href="#i-sacola"/></svg>Sacola<i class="badge" data-badge="sacola" hidden></i></button>
-  <a class="verde" data-wpp="Olá! Vim pelo site e quero ver os lotes e produtos disponíveis."><svg><use href="#i-wpp"/></svg>WhatsApp</a>
+  <a class="verde" data-wpp="auto"><svg><use href="#i-wpp"/></svg>WhatsApp</a>
 </nav>
 
 <dialog id="chat" aria-labelledby="chatTit">
